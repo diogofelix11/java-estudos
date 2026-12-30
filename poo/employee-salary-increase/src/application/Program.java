@@ -52,12 +52,29 @@ public class Program {
             emp.increaseSalary(percentage);
         }
 
+        char resp;
+        do {
+            System.out.println("Do you want do increase another employee's salary? (y/n)");
+            resp = Character.toLowerCase(sc.next().charAt(0));
+            if (resp == 'y') {
+                System.out.print("Enter the id of this employee: ");
+                int newIdSalary = sc.nextInt();
+                emp = employees.stream().filter(x -> x.getId() == newIdSalary).findFirst().orElse(null);
+                if (emp != null) {
+                    System.out.print("Enter the percentage: ");
+                    double percentage = sc.nextDouble();
+                    emp.increaseSalary(percentage);
+                } else {
+                    System.out.println("This id does not exist!");
+                }
+            }
+        } while (resp == 'y');
+
         System.out.println();
         System.out.println("List of employees: ");
         for (Employee e : employees) {
             System.out.println(e);
         }
-
 
         sc.close();
 
